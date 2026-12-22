@@ -60,16 +60,12 @@ jobs:
       - name: List directories
         shell: pwsh
         run: |
-          ls ./tmp/
-          ls ./tmp/src
-          ls ./tmp/src/build
           ls ./tmp/src/build/src
-          ls ./tmp/src/build/src/Release
       - uses: actions/upload-artifact@v7
         with:
           name: test-upload
           # FIXME: The path to the .so file needs to know the glfw version number...
-          path: .\tmp\src\build\src\Release\glfw.so.3.5
+          path: .\tmp\src\build\src\libglfw.so.3.5
           if-no-files-found: error
     
     outputs:

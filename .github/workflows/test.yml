@@ -43,13 +43,6 @@ jobs:
       - name: Install build dependencies
         run: |
           apt-get install -y curl wget git cmake xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols extra-cmake-modules
-      - name: Install powershell
-        run: |
-          VERSION_ID=$(awk -F= '/^VERSION_ID=/{gsub(/"/, "", $2); print $2}' /etc/os-release)
-          wget -q https://packages.microsoft.com/config/debian/$VERSION_ID/packages-microsoft-prod.deb
-          dpkg -i packages-microsoft-prod.deb
-          apt-get update
-          apt-get install -y powershell
       - name: Download and compile GLFW
         shell: pwsh
         run: |

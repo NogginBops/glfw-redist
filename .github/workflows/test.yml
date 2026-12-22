@@ -7,7 +7,7 @@ env:
     # FIXME: Put dotnet version here.
 
 jobs:
-  build_win32_x64:
+  build_win32_arm64:
     runs-on: windows-2025-vs2026
     strategy:
       fail-fast: true
@@ -18,7 +18,7 @@ jobs:
         shell: pwsh
         # FIXME: Reuse this container for both the x64 and ARM64 build?
         run: |
-          ./download_and_compile_glfw.ps1 $(& "./glfw_version.ps1")
+          ./download_and_compile_glfw.ps1 $(& "./glfw_version.ps1") "-DCMAKE_GENERATOR_PLATFORM=ARM64"
       - uses: actions/upload-artifact@v7
         with:
           name: test-upload
@@ -26,10 +26,10 @@ jobs:
           if-no-files-found: error
 
     outputs:
-        win32-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
-      
-  build_linux_x64:
-    runs-on: ubuntu-24.04
+        win32-arm64-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
+
+  build_linux_arm64:
+    runs-on: ubuntu-24.04-arm
     container: debian:bullseye
     strategy:
       fail-fast: true
@@ -66,49 +66,30 @@ jobs:
           if-no-files-found: error
     
     outputs:
-        linux-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
-
-  build_macos:
-    runs-on: macos-15-intel
-    strategy:
-      fail-fast: true
-
-    steps:
-      - uses: actions/checkout@v7
-      - name: Download and compile GLFW
-        shell: pwsh
-        run: |
-          ./download_and_compile_glfw.ps1 $(& "./glfw_version.ps1")
-      - name: List directories
-        shell: pwsh
-        run: |
-          Get-ChildItem ./tmp/src/build/src
-      - uses: actions/upload-artifact@v7
-        with:
-          name: test-upload
-          # FIXME: The path to the .so file needs to know the glfw version number...
-          path: ./tmp/src/build/src/libglfw.dylib
-          if-no-files-found: error
-    
-    outputs:
-        macos-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
+        linux-arm64-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
 
   build_nuget_package:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: true
     needs:
-      - build_win32_x64
-      - build_linux_x64
-      - build_macos
+      - build_win32_arm64
+      - build_linux_arm64
 
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          artifact-ids: $win32-binaries-artifact-id,$linux-binaries-artifact-id,$macos-binaries-artifact-id
+          artifact-ids: $win32-arm64-binaries-artifact-id,$linux-arm64-binaries-artifact-id
           path: ./tmp
           merge-multiple: true
       - name: List files
         run: |
           Get-ChildItem ./tmp
+      - name: Setup .NET Core
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Download dependencies and create Nuget Package
+        shell: pwsh
+        run: ./make_nuget.ps1 "" ${{ github.run_number }}

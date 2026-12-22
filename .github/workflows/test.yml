@@ -69,7 +69,7 @@ jobs:
         linux-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
 
   build_macos:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     strategy:
       fail-fast: true
 

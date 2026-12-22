@@ -8,6 +8,7 @@ jobs:
       fail-fast: true
 
     steps:
+      - uses: actions/checkout@v7
       - name: Download and compile GLFW
         shell: pwsh
         run: |

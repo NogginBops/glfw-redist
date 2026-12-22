@@ -57,6 +57,14 @@ jobs:
         shell: pwsh
         run: |
           ./download_and_compile_glfw.ps1 $(& "./glfw_version.ps1")
+      - name: List directories
+        shell: pwsh
+        run: |
+          ls ./tmp/
+          ls ./tmp/src
+          ls ./tmp/src/build
+          ls ./tmp/src/build/src
+          ls ./tmp/src/build/src/Release
       - uses: actions/upload-artifact@v7
         with:
           name: test-upload

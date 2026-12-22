@@ -65,7 +65,7 @@ jobs:
         with:
           name: test-upload
           # FIXME: The path to the .so file needs to know the glfw version number...
-          path: .\tmp\src\build\src\libglfw.so.3.5
+          path: ./tmp/src/build/src/libglfw.so.3.5
           if-no-files-found: error
     
     outputs:

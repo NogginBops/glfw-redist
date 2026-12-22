@@ -1,6 +1,10 @@
 name: Win32 test
 on:
   workflow_dispatch:
+
+env:
+    GLFW_VERSION: "3.5.1"
+
 jobs:
   build_win32_x64:
     runs-on: windows-2025-vs2026
@@ -19,7 +23,10 @@ jobs:
           name: test-upload
           path: .\tmp\src\build\src\Release\glfw3.dll
           if-no-files-found: error
-  
+
+    outputs:
+        win32-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
+      
   build_linux_x64:
     runs-on: ubuntu-24.04
     container: debian:bullseye
@@ -54,5 +61,8 @@ jobs:
         with:
           name: test-upload
           # FIXME: The path to the .so file needs to know the glfw version number...
-          path: .\tmp\src\build\src\Release\glfw3.5.so
+          path: .\tmp\src\build\src\Release\glfw.so.3.5
           if-no-files-found: error
+    
+    outputs:
+        linux-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}

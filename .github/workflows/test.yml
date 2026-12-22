@@ -33,7 +33,7 @@ jobs:
     container: debian:bullseye
     strategy:
       fail-fast: true
-
+ 
     steps:
       - uses: actions/checkout@v7
       - name: Fixup apt sources
@@ -43,6 +43,10 @@ jobs:
       - name: Install build dependencies
         run: |
           apt-get install -y curl wget git cmake xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols extra-cmake-modules
+      - name: Install powershell
+        run: |
+          wget -q https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/powershell_7.7.1-1.deb_arm64.deb
+          dpkg -i powershell_7.7.1-1.deb_arm64.deb
       - name: Download and compile GLFW
         shell: pwsh
         run: |

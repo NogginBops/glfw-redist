@@ -4,6 +4,7 @@ on:
 
 env:
     GLFW_VERSION: "3.5.1"
+    # FIXME: Put dotnet version here.
 
 jobs:
   build_win32_x64:
@@ -49,10 +50,6 @@ jobs:
           dpkg -i packages-microsoft-prod.deb
           apt-get update
           apt-get install -y powershell
-      - name: Setup .NET Core
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 10.0.x
       - name: Download and compile GLFW
         shell: pwsh
         run: |
@@ -70,3 +67,28 @@ jobs:
     
     outputs:
         linux-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
+
+  build_macos:
+    runs-on: macos-26
+    strategy:
+      fail-fast: true
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download and compile GLFW
+        shell: pwsh
+        run: |
+          ./download_and_compile_glfw.ps1 $(& "./glfw_version.ps1")
+      - name: List directories
+        shell: pwsh
+        run: |
+          Get-ChildItem ./tmp/src/build/src
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-upload
+          # FIXME: The path to the .so file needs to know the glfw version number...
+          path: ./tmp/src/build/src/libglfw.dylib
+          if-no-files-found: error
+    
+    outputs:
+        macos-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}

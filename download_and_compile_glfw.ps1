@@ -15,7 +15,7 @@ Rename-Item -Path tmp/glfw-$GLFW_VERSION -NewName src
 
 mkdir tmp/src/build
 Push-Location tmp/src/build
-cmake -DCMAKE_BUILD_TYPE=Release -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF -DBUILD_SHARED_LIBS=ON  -DGLFW_BUILD_X11=ON -DGLFW_BUILD_WAYLAND=ON ..
+cmake -DCMAKE_BUILD_TYPE=Release -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF -DBUILD_SHARED_LIBS=ON ..
 if ($LastExitCode -ne 0) {
     throw "Cmake configuration failed with code: $LastExitCode"
 }

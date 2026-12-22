@@ -1,0 +1,19 @@
+name: Win32 test
+on:
+  workflow_dispatch:
+jobs:
+  build_win32:
+    runs-on: windows-2025-vs2026
+    strategy:
+      fail-fast: true
+
+    steps:
+      - name: Download and compile GLFW
+        shell: pwsh
+        run: |
+          ./download_and_compile_glfw.ps1 $(& "$PSScriptRoot/glfw_version.ps1")
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-upload
+          path: .\tmp\src\build\src\Release\glfw3.dll
+          if-no-files-found: error

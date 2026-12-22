@@ -1,7 +1,6 @@
 name: OpenTK GLFW Redistributable
 on:
   workflow_dispatch:
-    inputs:
   push:
     branches:
       - master

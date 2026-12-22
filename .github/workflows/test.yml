@@ -92,3 +92,23 @@ jobs:
     
     outputs:
         macos-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
+
+  build_nuget_package:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: true
+    needs:
+      - build_win32_x64
+      - build_linux_x64
+      - build_macos
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+            artifact-ids: $win32-binaries-artifact-id,$linux-binaries-artifact-id,$macos-binaries-artifact-id
+            path: ./tmp
+            merge-multiple: true
+      - name: List files
+        run: |
+          Get-ChildItem ./tmp

@@ -12,7 +12,7 @@ jobs:
       - name: Download and compile GLFW
         shell: pwsh
         run: |
-          ./download_and_compile_glfw.ps1 $(& "$PSScriptRoot/glfw_version.ps1")
+          ./download_and_compile_glfw.ps1 $(& "./glfw_version.ps1")
       - uses: actions/upload-artifact@v7
         with:
           name: test-upload

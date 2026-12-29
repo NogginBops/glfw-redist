@@ -42,15 +42,12 @@ jobs:
           apt-get update
       - name: Install build dependencies
         run: |
+          # curl wget git cmake libicu-dev libssl-dev tzdata are already installed in on
           apt-get install -y curl wget git cmake xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols extra-cmake-modules ca-certificates libc6 libgcc-s1 libgssapi-krb5-2 libicu-dev libssl-dev libstdc++6 tzdata
       - name: Install powershell
         run: |
           wget -q https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/powershell_7.7.1-1.deb_arm64.deb
           dpkg -i powershell_7.7.1-1.deb_arm64.deb
-      - name: Debug
-        run: |
-          chmod 777 /usr/lib/aarch64-linux-gnu/libc.so
-          /usr/lib/aarch64-linux-gnu/libc.so
       - name: Download and compile GLFW
         shell: pwsh
         run: |

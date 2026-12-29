@@ -27,7 +27,7 @@ jobs:
           if-no-files-found: error
 
     outputs:
-        win32-arm64-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
+        win32_arm64_binaries_artifact_id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
 
   build_linux_arm64:
     runs-on: ubuntu-24.04-arm
@@ -73,7 +73,7 @@ jobs:
           if-no-files-found: error
     
     outputs:
-        linux-arm64-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
+        linux_arm64_binaries_artifact_id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
 
   #build_macos_universal:
   #  runs-on: macos-26
@@ -99,10 +99,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         env:
-          linux-arm64-binaries-artifact-id: ${{ needs.build_linux_arm64.outputs.linux-arm64-binaries-artifact-id }}
-          win32-arm64-binaries-artifact-id: ${{ needs.build_win32_arm64.outputs.win32-arm64-binaries-artifact-id }}
+          linux_arm64_binaries_artifact_id: ${{ needs.build_linux_arm64.outputs.linux_arm64_binaries_artifact_id }}
+          win32_arm64_binaries_artifact_id: ${{ needs.build_win32_arm64.outputs.win32_arm64_binaries_artifact_id }}
         with:
-          artifact-ids: $win32-arm64-binaries-artifact-id,$linux-arm64-binaries-artifact-id
+          artifact-ids: $win32_arm64_binaries_artifact_id,$linux_arm64_binaries_artifact_id
           path: ./tmp
           merge-multiple: true
       - name: List files

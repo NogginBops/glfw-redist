@@ -80,6 +80,20 @@ jobs:
           gcc
           cmake
 
+  build_macos_universal_test:
+    strategy:
+      matrix:
+        os: [macos-15, macos-15-intel, macos-26, macos-26-intel, xcode-27]
+      fail-fast: true
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test
+        run: |
+          gcc
+          cmake
+
   build_nuget_package:
     runs-on: ubuntu-24.04
     strategy:

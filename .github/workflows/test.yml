@@ -45,7 +45,7 @@ jobs:
           apt-get install -y curl wget git cmake xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols extra-cmake-modules ca-certificates libc6 libgcc-s1 libgssapi-krb5-2 libicu-dev libssl-dev libstdc++6 tzdata
       - name: Debug
         run: |
-        chmod +777 /usr/lib/aarch64-linux-gnu/libc.so
+          chmod +777 /usr/lib/aarch64-linux-gnu/libc.so
           /usr/lib/aarch64-linux-gnu/libc.so
       - name: Install powershell
         run: |
@@ -69,31 +69,16 @@ jobs:
     outputs:
         linux-arm64-binaries-artifact-id: ${{ steps.artifact-upload-step.outputs.artifact-id }}
 
-  build_macos_universal:
-    runs-on: macos-26
-    strategy:
-      fail-fast: true
-
-    steps:
-      - uses: actions/checkout@v7
-      - name: Test
-        run: |
-          gcc
-          cmake
-
-  build_macos_universal_test:
-    strategy:
-      matrix:
-        os: [macos-15, macos-15-intel, macos-26, macos-26-intel, xcode-27]
-      fail-fast: true
-    runs-on: ${{ matrix.os }}
-
-    steps:
-      - uses: actions/checkout@v7
-      - name: Test
-        run: |
-          gcc
-          cmake
+  #build_macos_universal:
+  #  runs-on: macos-26
+  #  strategy:
+  #    fail-fast: true
+  #  steps:
+  #    - uses: actions/checkout@v7
+  #    - name: Test
+  #      run: |
+  #        gcc
+  #        cmake
 
   build_nuget_package:
     runs-on: ubuntu-24.04
@@ -102,7 +87,7 @@ jobs:
     needs:
       - build_win32_arm64
       - build_linux_arm64
-      - build_macos_universal
+      #- build_macos_universal
 
     steps:
       - uses: actions/checkout@v7

@@ -96,6 +96,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
+        env:
+          linux-arm64-binaries-artifact-id: ${{ needs.build_linux_arm64.outputs.linux-arm64-binaries-artifact-id }}
+          win32-arm64-binaries-artifact-id: ${{ needs.build_win32_arm64.outputs.win32-arm64-binaries-artifact-id }}
         with:
           artifact-ids: $win32-arm64-binaries-artifact-id,$linux-arm64-binaries-artifact-id
           path: ./tmp

@@ -46,8 +46,11 @@ jobs:
           apt-get install -y curl wget git cmake xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols extra-cmake-modules ca-certificates libc6 libgcc-s1 libgssapi-krb5-2 libicu-dev libssl-dev libstdc++6 tzdata
       - name: Install powershell
         run: |
-          wget -q https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/powershell_7.7.1-1.deb_arm64.deb
-          dpkg -i powershell_7.7.1-1.deb_arm64.deb
+          wget -q https://github.com/PowerShell/PowerShell/releases/download/v7.3.12/powershell-7.3.11-linux-arm64.tar.gz
+          mkdir -p /opt/microsoft/powershell/7
+          tar zxf powershell-7.3.11-linux-arm64.tar.gz -C /opt/microsoft/powershell/7
+          chmod +x /opt/microsoft/powershell/7/pwsh
+          ln -s /opt/microsoft/powershell/7/pwsh /usr/bin/pwsh
       - name: Debug
         run: |
           chmod 777 /lib/aarch64-linux-gnu/libc.so.6

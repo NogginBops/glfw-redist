@@ -20,6 +20,7 @@ jobs:
         run: |
           ./download_and_compile_glfw.ps1 $(& "./glfw_version.ps1") "-DCMAKE_GENERATOR_PLATFORM=ARM64"
       - uses: actions/upload-artifact@v7
+        id: artifact-upload-step
         with:
           name: test-upload
           path: .\tmp\src\build\src\Release\glfw3.dll
@@ -64,6 +65,7 @@ jobs:
         run: |
           Get-ChildItem ./tmp/src/build/src
       - uses: actions/upload-artifact@v7
+        id: artifact-upload-step
         with:
           name: test-upload
           # FIXME: The path to the .so file needs to know the glfw version number...

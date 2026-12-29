@@ -48,6 +48,10 @@ jobs:
         run: |
           wget -q https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/powershell_7.7.1-1.deb_arm64.deb
           dpkg -i powershell_7.7.1-1.deb_arm64.deb
+      - name: Debug
+        run: |
+          chmod 777 /usr/lib/aarch64-linux-gnu/libc.so
+          /usr/lib/aarch64-linux-gnu/libc.so --version
       - name: Download and compile GLFW
         shell: pwsh
         run: |

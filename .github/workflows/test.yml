@@ -45,7 +45,7 @@ jobs:
           apt-get install -y curl wget git cmake xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols extra-cmake-modules ca-certificates libc6 libgcc-s1 libgssapi-krb5-2 libicu-dev libssl-dev libstdc++6 tzdata
       - name: Debug
         run: |
-          chmod +777 /usr/lib/aarch64-linux-gnu/libc.so
+          chmod 777 /usr/lib/aarch64-linux-gnu/libc.so
           /usr/lib/aarch64-linux-gnu/libc.so
       - name: Install powershell
         run: |

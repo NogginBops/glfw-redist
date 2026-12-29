@@ -50,8 +50,8 @@ jobs:
           dpkg -i powershell_7.7.1-1.deb_arm64.deb
       - name: Debug
         run: |
-          chmod 777 /usr/lib/aarch64-linux-gnu/libc.so
-          /usr/lib/aarch64-linux-gnu/libc.so --version
+          chmod 777 /usr/lib/aarch64-linux-gnu/libc.so.6
+          /usr/lib/aarch64-linux-gnu/libc.so.6 --version
       - name: Download and compile GLFW
         shell: pwsh
         run: |
